@@ -1,71 +1,49 @@
-# SIRIUS WebTransport pacs
+# Sirius PACS
 
-SIRIUS WebTransportPacs is a new way to consume medical imaging on internet. 
+Sirius PACS is a new way to consume medical imaging on internet. 
 The interoperability with preexisting DICOM PACS is limited to DICOM Store SCP 
 through a specialized proxy, that we call PCS (Picture Communication System).
 
 ## PCS
+- receives DICOM DIMSE communication locally
 - parses DICM SOP files into DECK file system
 - compresses imaging series pixels
-- forwards DECK file system to SIRIUS webtransport PACS
-- protects the imaging network security of the hospital
+- de-identifies images to be stored
+- feeds up inventories
+- interoperates with PIX/PDM capable RIS (for instance Sirius RIS)
+- forwards images to lasting storage wherever locally or in the cloud
 
 ## PACS
-SIRIUS WebTransportPacs is no standard PACS, 
-neither is interoperable with Standard DICOM viewers. 
-SIRIUS WebTransportPacs is an all-in-one system for storage, data mining, distribution and visualization.
-It is designed starting from the specifications of modern web browsers in order to offer the lowest latency in most challenging network conditions, such as for instance source communting (wifi/3,4,5G or satelite).
-This implies streaming and datagram management over UDP.
-W3C WebTransport QUIC UDP enables UDP channels creation vía javascript client side.
-This also implies some optimization of DICOM part 10 and incompatibility with DICOMweb, 
-which were designed for files TCP transport and adopted complex metadata structures.
+Sirius PACS is no standard PACS, 
+neither is interoperable with Standard DICOM DIMSE viewers. 
+Sirius PACS is an all-in-one system for storage, data mining, distribution and visualization.
+It is designed starting from the specifications of modern web in order to offer the lowest latency 
+in most challenging network conditions, such as for instance source communting (wifi/3,4,5G or satelite).
+This implies streaming and datagram management over UDP. Unlike the traditionnal TCP REST option, QUIC allows this.
+DICOM part 10 and DICOMweb are built on composite files. Sirius PACS concentrates on entities of information (IE) of
+the DICOM model, and in particular to the Series one, which is key to our whole system.
 
 ## Goals
 - first: complex large imaging study diagnostic from high quality cell phone, tablet 
 or any device connected by air (5G/satelite/Wifi). 
-This is a challenging goal, because current http rest DICOMweb technology fails this use case. 
+This is a challenging goal. 
 To pass it, the viewing conditions need to be similar to a local workstation, with almost no latency 
 between a command by the radiologist and the visualization of the corresponding frames. 
-The transport of very large files or mime multi-part contents in DICOMweb 
-is problematic on complex network with route and provider commutation. 
-A new strategy based on reactive web page managing just in time datagram communication is 
-our innovative solution. It comes with its metrics: 
-the number of datagrams necessary to perform a visualization.
+The metrics for the evaluation is the number of datagrams necessary to perform a diagnostic visualization.
 
-- second: this metrics observable from the server, the client, and any router inbetween 
-will demonstrate SIRIUS WebTransport to be the most savvy and reactive DICOM viewer.
+- second: this metrics observable from the server, the client, and any router in between 
+will demonstrate Sirius PACS to be the most savvy and reactive DICOM viewer.
 
 - third: as a corollary, our DECK representation of DICOM datasets and transport of selected attributes 
 will also improve greatly the speed of learning of Artificial Intelligence models.
 
-- fourth: as a second corollary, the deployment of SIRIUS WebTransport PACS in the cloud will be cheaper, since:
+- fourth: as a second corollary, the deployment of Sirius PACS in the cloud will be cheaper, since:
    - compression is performed locally in the PCS
    - discrete access to attributes avoids unnecessary readings
    - almost real time streaming aborts unnecessary downloads
-   - HTTP3 WebTransport supports network entry shifting without restarting operations.
+   - QUIC supports network source shifting without restarting operations.
 
-## Keywords
-
-- DICOM:        Digital Imaging Communication in Medicine. Universal standard.
-- DICM:         "Magic name" of the original serialization of datasets into files
-- JSON:         serialization into json lenguage
-- XML:          serialization into xml lenguage
-- DECK:         Dicom Exam Contextualized Keys. Serialization into a key-value dictionary.
-
-- http/3:       web protocol which switches to UDP communication after the shakehand and encription 
-- [WebTransport:](https://www.w3.org/TR/webtransport/) web page javascript opens UDP channels
-- [UDP:](https://datatracker.ietf.org/doc/html/rfc768)          User Datagram Protocol
-- [kyber](kyber.tech)  excellent implementation of WebTransport
-
-- [rust:](https://rust-lang.org/)         language of our server
-- [tokio:](https://tokio.rs/)        asynchronous runtime for the Rust programming language, used as the backbone of both http3 and udp communication  
-- [turso:](https://docs.turso.tech/introduction)        rust embedded database, compatible with sqlite
-            
-- [javascript:](https://developer.mozilla.org/en-US/docs/Web/JavaScript)   official name [ecmascript](https://ecma-international.org/publications-and-standards/standards/ecma-262/) language of the web page  
-- [IndexedDB:](https://www.w3.org/TR/IndexedDB/)    javascript key value database for the web page
-- [OPFS:](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system)         javascript non-blocking file system for the web page
-- [webgl:](https://www.khronos.org/webgl/)        gpu acceleration of the rendering of the canvas
 ---
 
-Though this project is born in the Mercosur, contributions shall be written in english,
-to facilitate international collaboration.
+Though this project is born in spanish-speaking countries, contributions shall be written in english,
+to facilitate a broader international collaboration.
